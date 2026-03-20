@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jun Iguchi — Electrical Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #07080f;
+      --bg2:       #0d0f1c;
+      --bg3:       #12152a;
+      --cyan:      #00d4ff;
+      --amber:     #ffaa00;
+      --text:      #d8dce8;
+      --muted:     #5a607a;
+      --border:    #1e2340;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-mono:    'IBM Plex Mono', monospace;
+      --font-body:    'IBM Plex Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* CIRCUIT GRID */
+    .circuit-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 0%, black 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 0%, black 30%, transparent 100%);
+      opacity: 0.35;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 4rem;
+      background: rgba(7, 8, 15, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: var(--cyan);
+    }
+    .nav-logo span { color: var(--muted); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+
+    section { position: relative; z-index: 1; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 4rem 6rem;
+      overflow: hidden;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.2s ease forwards;
+    }
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 14vw, 13rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      color: #fff;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.35s ease forwards;
+    }
+    .hero-name .accent { color: var(--amber); }
+    .hero-sub {
+      margin-top: 2rem;
+      display: flex; align-items: center; gap: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.55s ease forwards;
+    }
+    .hero-sub p {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 480px;
+    }
+    .hero-sub p strong { color: var(--text); font-weight: 400; }
+    .hero-line {
+      width: 80px; height: 1px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      flex-shrink: 0;
+    }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; right: 4rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      color: var(--muted);
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      display: flex; align-items: center; gap: 1rem;
+      opacity: 0;
+      animation: fadeIn 1s 1s ease forwards;
+    }
+    .hero-scroll::after {
+      content: '';
+      width: 1px; height: 50px;
+      background: linear-gradient(var(--muted), transparent);
+    }
+    .hero-orb {
+      position: absolute; top: -10%; left: 55%;
+      width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,212,255,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .status-bar {
+      display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+      margin-top: 3rem; padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      opacity: 0;
+      animation: fadeUp 0.7s 0.75s ease forwards;
+    }
+    .status-item {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+    .status-item .val { color: var(--cyan); font-weight: 500; margin-left: 0.4em; }
+    .status-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #22ff88;
+      box-shadow: 0 0 8px #22ff88;
+      animation: pulse 2s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    /* ABOUT */
+    #about {
+      padding: 8rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 6rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg2);
+    }
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      color: #fff; line-height: 1; letter-spacing: 0.03em;
+    }
+    .about-body p {
+      color: var(--text); font-size: 1rem;
+      margin-bottom: 1.25rem; font-weight: 300;
+    }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem; margin-top: 2.5rem;
+    }
+    .skill-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem; letter-spacing: 0.08em;
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--border); border-radius: 2px;
+      color: var(--muted); background: var(--bg3);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .skill-tag:hover { border-color: var(--cyan); color: var(--cyan); }
+    .skill-tag .icon { margin-right: 0.5em; color: var(--amber); }
+
+    /* PROJECTS */
+    #projects { padding: 8rem 4rem; border-top: 1px solid var(--border); }
+    .projects-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 4rem;
+    }
+    .projects-header a {
+      font-family: var(--font-mono);
+      font-size: 0.75rem; letter-spacing: 0.12em;
+      color: var(--muted); text-decoration: none; text-transform: uppercase;
+      border-bottom: 1px solid var(--border); padding-bottom: 0.2em;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .projects-header a:hover { color: var(--cyan); border-color: var(--cyan); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .project-card {
+      background: var(--bg);
+      padding: 2.5rem;
+      display: flex; flex-direction: column;
+      transition: background 0.25s;
+      text-decoration: none; color: inherit;
+      position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--amber));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .project-card:hover { background: var(--bg2); }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-lang {
+      font-family: var(--font-mono);
+      font-size: 0.65rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--amber); margin-bottom: 1rem;
+    }
+    .project-lang .dot {
+      display: inline-block; width: 7px; height: 7px;
+      border-radius: 50%; margin-right: 0.5em; vertical-align: middle;
+    }
+    .dot-c       { background: #5555dd; }
+    .dot-arduino { background: #00979d; }
+    .dot-matlab  { background: #e16737; }
+    .dot-vhdl    { background: #aaaacc; }
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem; letter-spacing: 0.04em;
+      color: #fff; margin-bottom: 0.75rem; line-height: 1.1;
+    }
+    .project-desc {
+      font-size: 0.875rem; color: var(--muted); flex: 1; line-height: 1.65;
+    }
+    .project-tags {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.75rem;
+    }
+    .project-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem; letter-spacing: 0.1em;
+      padding: 0.25rem 0.65rem;
+      border: 1px solid var(--border); border-radius: 99px;
+      color: var(--muted); text-transform: uppercase;
+    }
+    .project-link {
+      margin-top: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem; letter-spacing: 0.12em; color: var(--cyan);
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .project-link svg { transition: transform 0.2s; }
+    .project-card:hover .project-link svg { transform: translate(3px, -3px); }
+    .wip-badge {
+      position: absolute; top: 1.25rem; right: 1.25rem;
+      font-family: var(--font-mono); font-size: 0.58rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid var(--amber); color: var(--amber);
+      border-radius: 2px; opacity: 0.7;
+    }
+
+    /* CONTACT */
+    #contact {
+      padding: 8rem 4rem; background: var(--bg2);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: start;
+    }
+    .contact-left .big-text {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 5.5rem); color: #fff;
+      line-height: 1; letter-spacing: 0.03em; margin-top: 1rem;
+    }
+    .contact-left .big-text span { color: var(--amber); }
+    .contact-right { padding-top: 0.5rem; }
+    .contact-links {
+      display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 3rem;
+    }
+    .contact-link {
+      display: flex; align-items: center; gap: 1rem;
+      text-decoration: none;
+      padding: 1.1rem 1.5rem;
+      border: 1px solid var(--border); background: var(--bg3);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .contact-link:hover { border-color: var(--cyan); background: rgba(0,212,255,0.04); }
+    .contact-link .cl-icon {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--cyan); flex-shrink: 0;
+    }
+    .contact-link .cl-label {
+      font-family: var(--font-mono); font-size: 0.65rem;
+      letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase;
+    }
+    .contact-link .cl-value {
+      font-family: var(--font-mono); font-size: 0.88rem;
+      color: var(--text); margin-top: 0.1rem;
+    }
+    .resume-btn {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-family: var(--font-mono); font-size: 0.78rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 2rem;
+      border: 1px solid var(--amber); color: var(--amber);
+      background: transparent; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      width: 100%; justify-content: center;
+    }
+    .resume-btn:hover { background: var(--amber); color: var(--bg); }
+
+    /* FOOTER */
+    footer {
+      position: relative; z-index: 1;
+      padding: 2rem 4rem;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    footer p {
+      font-family: var(--font-mono); font-size: 0.68rem;
+      letter-spacing: 0.12em; color: var(--muted);
+    }
+    footer p a { color: var(--muted); text-decoration: none; }
+    footer p a:hover { color: var(--cyan); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* REVEAL */
+    .reveal {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      #hero { padding: 0 1.5rem 5rem; }
+      #about { padding: 5rem 1.5rem; grid-template-columns: 1fr; gap: 3rem; }
+      #projects { padding: 5rem 1.5rem; }
+      .projects-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      #contact { padding: 5rem 1.5rem; grid-template-columns: 1fr; gap: 3rem; }
+      footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="circuit-bg"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>~/</span>jun-iguchi</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-orb"></div>
+  <p class="hero-eyebrow">// Electrical &amp; Computer Systems Engineering &middot; RPI</p>
+  <h1 class="hero-name">JUN<br><span class="accent">IGUCHI</span></h1>
+  <div class="hero-sub">
+    <div class="hero-line"></div>
+    <p>
+      <strong>ECSE student at RPI</strong> &mdash; embedded systems, FPGA design,
+      and a deep interest in wide-bandgap semiconductors and
+      heterostructure devices. Bilingual in English and Japanese.
+    </p>
+  </div>
+  <div class="status-bar">
+    <div class="status-dot"></div>
+    <div class="status-item">GPA <span class="val">3.53</span></div>
+    <div class="status-item">TRACK <span class="val">Accelerated 3-Year</span></div>
+    <div class="status-item">GRAD <span class="val">May 2028</span></div>
+    <div class="status-item">TOOLS <span class="val">C/C++ &middot; VHDL &middot; MATLAB &middot; Python</span></div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left reveal">
+    <p class="section-label">// 001 &mdash; Who I Am</p>
+    <h2 class="section-title">ABOUT<br>ME</h2>
+  </div>
+  <div class="about-body reveal">
+    <p>
+      I'm Jun Iguchi &mdash; an Electrical and Computer Systems Engineering student at RPI
+      on an accelerated 3-year track, with a 3.53 GPA. I work at the boundary of
+      hardware and software: from tuning PID loops on microcontrollers to deploying
+      VHDL designs on FPGAs.
+    </p>
+    <p>
+      My technical interests pull toward the physics underneath the engineering &mdash;
+      wide-bandgap semiconductors, heterostructure devices, AlScN-based power RF,
+      and 2DEG formation. I'm self-directing a study in semiconductor device physics
+      alongside my coursework.
+    </p>
+    <p>
+      Outside the lab: VP of RPI's Nikkei Student Union, competitive swimmer
+      (WA State Sectionals, 8th in 100m Backstroke), rock climber, and native
+      speaker of both English and Japanese.
+    </p>
+    <div class="skills-grid">
+      <div class="skill-tag"><span class="icon">&#9889;</span>C / C++</div>
+      <div class="skill-tag"><span class="icon">&#128311;</span>VHDL / Vivado</div>
+      <div class="skill-tag"><span class="icon">&#128202;</span>MATLAB / Python</div>
+      <div class="skill-tag"><span class="icon">&#129302;</span>MSP432 / Arduino</div>
+      <div class="skill-tag"><span class="icon">&#128302;</span>Semiconductor Physics</div>
+      <div class="skill-tag"><span class="icon">&#128225;</span>RF / Power Electronics</div>
+      <div class="skill-tag"><span class="icon">&#129518;</span>FPGA Design</div>
+      <div class="skill-tag"><span class="icon">&#9881;</span>KiCad &middot; LTspice</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projects-header reveal">
+    <div>
+      <p class="section-label">// 002 &mdash; Work</p>
+      <h2 class="section-title">PROJECTS</h2>
+    </div>
+    <a href="https://github.com/ijun30225-wq" target="_blank" rel="noopener">
+      View all on GitHub &rarr;
+    </a>
+  </div>
+
+  <div class="projects-grid">
+
+    <a class="project-card reveal" href="https://github.com/ijun30225-wq" target="_blank" rel="noopener">
+      <div class="wip-badge">In Progress</div>
+      <div class="project-lang"><span class="dot dot-arduino"></span>C / Arduino &middot; Embedded Systems</div>
+      <h3 class="project-title">Wearable Swim Performance Tracker</h3>
+      <p class="project-desc">
+        A wearable inertial sensing system for real-time swimming performance analysis.
+        Built I&sup2;C data acquisition pipelines between IMU and microcontroller,
+        with embedded firmware to classify stroke mechanics from accelerometer
+        and gyroscope streams.
+      </p>
+      <div class="project-tags">
+        <span class="project-tag">IMU</span>
+        <span class="project-tag">I&sup2;C</span>
+        <span class="project-tag">Arduino</span>
+        <span class="project-tag">Signal Processing</span>
+        <span class="project-tag">Firmware</span>
+      </div>
+      <div class="project-link">
+        View on GitHub
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      </div>
+    </a>
+
+    <a class="project-card reveal" href="https://github.com/ijun30225-wq/ENGR2350-Lab4-Remote-Control-Car" target="_blank" rel="noopener">
+      <div class="project-lang"><span class="dot dot-c"></span>C &middot; Embedded Controls</div>
+      <h3 class="project-title">RC Vehicle &mdash; MSP432</h3>
+      <p class="project-desc">
+        Closed-loop PID motor control for an RC vehicle on an MSP432 microcontroller.
+        Designed the analog control interface using potentiometers, ADC, and PWM.
+        Validated performance through iterative hardware debugging to achieve
+        stable control under variable load.
+      </p>
+      <div class="project-tags">
+        <span class="project-tag">PID Control</span>
+        <span class="project-tag">MSP432</span>
+        <span class="project-tag">ADC / PWM</span>
+        <span class="project-tag">Closed-Loop</span>
+      </div>
+      <div class="project-link">
+        View on GitHub
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      </div>
+    </a>
+
+    <a class="project-card reveal" href="https://github.com/ijun30225-wq/Intro-to-ECSE-Lab-4A" target="_blank" rel="noopener">
+      <div class="project-lang"><span class="dot dot-vhdl"></span>VHDL &middot; Digital Logic</div>
+      <h3 class="project-title">FPGA &mdash; 7-Seg Display &amp; Logic Design</h3>
+      <p class="project-desc">
+        Designed and verified combinational logic circuits including 2-bit full adders
+        via breadboard prototyping. Implemented a 7-segment display controller in VHDL,
+        synthesized and deployed on a Basys3 FPGA using Vivado.
+      </p>
+      <div class="project-tags">
+        <span class="project-tag">VHDL</span>
+        <span class="project-tag">Vivado</span>
+        <span class="project-tag">Basys3 FPGA</span>
+        <span class="project-tag">Combinational Logic</span>
+      </div>
+      <div class="project-link">
+        View on GitHub
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      </div>
+    </a>
+
+    <a class="project-card reveal" href="https://github.com/ijun30225-wq/ENGR-2350-Lab-5---Autonomous-Navigation-Robot" target="_blank" rel="noopener">
+      <div class="project-lang"><span class="dot dot-c"></span>C &middot; Autonomous Systems</div>
+      <h3 class="project-title">Autonomous Navigation Robot</h3>
+      <p class="project-desc">
+        Autonomous navigation system for the TI-RSLK robot using ultrasonic ranging
+        for obstacle detection and encoder-based turning control &mdash; no human input required.
+      </p>
+      <div class="project-tags">
+        <span class="project-tag">TI-RSLK</span>
+        <span class="project-tag">Ultrasonic</span>
+        <span class="project-tag">Encoder</span>
+        <span class="project-tag">Autonomous</span>
+      </div>
+      <div class="project-link">
+        View on GitHub
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      </div>
+    </a>
+
+    <div class="project-card reveal" style="cursor: default; border-left: 2px solid var(--amber);">
+      <div class="project-lang" style="color: var(--amber);">Independent Study</div>
+      <h3 class="project-title">Semiconductor Device Physics</h3>
+      <p class="project-desc">
+        Self-directed deep dive into MOSFET operation, carrier transport, and
+        heterostructure devices. Currently analyzing AlScN-based power RF devices,
+        2DEG formation, and strain engineering for high-frequency scaling.
+      </p>
+      <div class="project-tags">
+        <span class="project-tag">MOSFETs</span>
+        <span class="project-tag">AlScN / WBG</span>
+        <span class="project-tag">2DEG</span>
+        <span class="project-tag">RF Devices</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="background: transparent; border: 1px dashed #1e2340; cursor: default;">
+      <div class="project-lang" style="color: var(--muted);">&mdash; More coming</div>
+      <h3 class="project-title" style="color: var(--muted);">More Soon</h3>
+      <p class="project-desc">
+        Actively building. More embedded systems, FPGA work, and hardware experiments on the way.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left reveal">
+    <p class="section-label">// 003 &mdash; Connect</p>
+    <h2 class="big-text">LET'S<br>TALK<span>.</span></h2>
+    <p style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); margin-top: 2rem; line-height: 1.8; letter-spacing: 0.05em;">
+      Open to project collaborations,<br>
+      internship conversations,<br>
+      or just talking about electronics.
+    </p>
+  </div>
+  <div class="contact-right reveal">
+    <div class="contact-links">
+
+      <a class="contact-link" href="mailto:ijun30225@gmail.com">
+        <div class="cl-icon">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 8l9 5 9-5M3 8v10a1 1 0 001 1h16a1 1 0 001-1V8M3 8a1 1 0 011-1h16a1 1 0 011 1"/></svg>
+        </div>
+        <div>
+          <div class="cl-label">Email</div>
+          <div class="cl-value">ijun30225@gmail.com</div>
+        </div>
+      </a>
+
+      <a class="contact-link" href="https://github.com/ijun30225-wq" target="_blank" rel="noopener">
+        <div class="cl-icon">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </div>
+        <div>
+          <div class="cl-label">GitHub</div>
+          <div class="cl-value">ijun30225-wq</div>
+        </div>
+      </a>
+
+      <a class="contact-link" href="https://www.linkedin.com/in/jun-iguchi-b96392387" target="_blank" rel="noopener">
+        <div class="cl-icon">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </div>
+        <div>
+          <div class="cl-label">LinkedIn</div>
+          <div class="cl-value">Jun Iguchi</div>
+        </div>
+      </a>
+
+    </div>
+    <a class="resume-btn" href="Jun_Iguchi_Resume_March_2026.pdf" target="_blank">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      Download Resume / CV
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Jun Iguchi &mdash; Hosted via <a href="https://pages.github.com" target="_blank">GitHub Pages</a></p>
+  <p style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted);">ECSE &middot; RPI &middot; Class of 2028</p>
+</footer>
+
+<script>
+  // Scroll reveal with low threshold so it triggers easily
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const siblings = [...e.target.parentElement.querySelectorAll('.reveal')];
+        const idx = siblings.indexOf(e.target);
+        setTimeout(() => e.target.classList.add('visible'), idx * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -10px 0px' });
+
+  reveals.forEach(r => io.observe(r));
+
+  // Hard fallback: everything visible after 1.2s no matter what
+  setTimeout(() => reveals.forEach(r => r.classList.add('visible')), 1200);
+</script>
+
+</body>
+</html>
