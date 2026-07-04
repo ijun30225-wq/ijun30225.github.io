@@ -210,6 +210,57 @@
     .skill-tag:hover { border-color: var(--cyan); color: var(--cyan); }
     .skill-tag .icon { margin-right: 0.5em; color: var(--amber); }
 
+    /* RESEARCH */
+    #research { padding: 8rem 4rem; border-top: 1px solid var(--border); background: var(--bg); }
+    .research-header { margin-bottom: 4rem; }
+    .research-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.5px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .research-card {
+      background: var(--bg2);
+      padding: 3rem;
+      position: relative;
+    }
+    .research-card .r-meta {
+      font-family: var(--font-mono);
+      font-size: 0.65rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--amber);
+      margin-bottom: 1rem;
+    }
+    .research-card .r-title {
+      font-family: var(--font-display);
+      font-size: 1.9rem; letter-spacing: 0.04em;
+      color: #fff; line-height: 1.1; margin-bottom: 0.5rem;
+    }
+    .research-card .r-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem; color: var(--muted);
+      letter-spacing: 0.06em; margin-bottom: 1.5rem;
+    }
+    .research-card ul { list-style: none; }
+    .research-card li {
+      font-size: 0.875rem; color: var(--text); font-weight: 300;
+      line-height: 1.65; margin-bottom: 0.9rem;
+      padding-left: 1.25rem; position: relative;
+    }
+    .research-card li::before {
+      content: '\25B8';
+      position: absolute; left: 0; color: var(--cyan);
+      font-size: 0.7rem; top: 0.25em;
+    }
+    .research-card p.r-body {
+      font-size: 0.875rem; color: var(--text); font-weight: 300; line-height: 1.7;
+    }
+    @media (max-width: 900px) {
+      #research { padding: 5rem 1.5rem; }
+      .research-grid { grid-template-columns: 1fr; }
+      .research-card { padding: 2rem; }
+    }
+
     /* PROJECTS */
     #projects { padding: 8rem 4rem; border-top: 1px solid var(--border); }
     .projects-header {
@@ -399,6 +450,7 @@
   <div class="nav-logo"><span>~/</span>jun-iguchi</div>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -412,17 +464,19 @@
   <div class="hero-sub">
     <div class="hero-line"></div>
     <p>
-      <strong>ECSE student at RPI</strong> &mdash; embedded systems, FPGA design,
-      and a deep interest in wide-bandgap semiconductors and
-      heterostructure devices. Bilingual in English and Japanese.
+      <strong>ECSE student at RPI</strong> &mdash; undergraduate researcher
+      working on GaN HEMT RF switch design and AlGaN/GaN band structure,
+      with a foundation in embedded systems and FPGA design.
+      Bilingual in English and Japanese.
     </p>
   </div>
   <div class="status-bar">
     <div class="status-dot"></div>
-    <div class="status-item">GPA <span class="val">3.53</span></div>
+    <div class="status-item">GPA <span class="val">3.49</span></div>
     <div class="status-item">TRACK <span class="val">Accelerated 3-Year</span></div>
     <div class="status-item">GRAD <span class="val">May 2028</span></div>
-    <div class="status-item">TOOLS <span class="val">C/C++ &middot; VHDL &middot; MATLAB &middot; Python</span></div>
+    <div class="status-item">NOW <span class="val">UPWARDS @ Nagoya University &middot; Summer 2026</span></div>
+    <div class="status-item">TOOLS <span class="val">C/C++ &middot; VHDL &middot; Keysight ADS &middot; Python</span></div>
   </div>
   <div class="hero-scroll">Scroll</div>
 </section>
@@ -435,32 +489,69 @@
   </div>
   <div class="about-body reveal">
     <p>
-      I'm Jun Iguchi &mdash; an Electrical and Computer Systems Engineering student at RPI
-      on an accelerated 3-year track, with a 3.53 GPA. I work at the boundary of
-      hardware and software: from tuning PID loops on microcontrollers to deploying
-      VHDL designs on FPGAs.
+      I'm Jun Iguchi &mdash; an Electrical, Computer, and Systems Engineering student
+      at RPI on an accelerated 3-year track. I work at the boundary of hardware and
+      device physics: from tuning PD control loops on microcontrollers to simulating
+      GaN RF switches in Keysight ADS.
     </p>
     <p>
-      My technical interests pull toward the physics underneath the engineering &mdash;
-      wide-bandgap semiconductors, heterostructure devices, AlScN-based power RF,
-      and 2DEG formation. I'm self-directing a study in semiconductor device physics
-      alongside my coursework.
+      Since Spring 2026 I've been an undergraduate researcher in Prof. Wenwen Zhao's
+      semiconductor electronics lab, constructing energy band diagrams for AlGaN/GaN
+      heterojunctions and designing a 1&ndash;10 GHz SPST RF switch on GaN HEMT
+      technology. This summer I'm one of the selected participants in the UPWARDS
+      intensive at Nagoya University &mdash; cleanroom processing, wide-bandgap device
+      research, and semiconductor fab tours across the Chubu region.
     </p>
     <p>
-      Outside the lab: VP of RPI's Nikkei Student Union, competitive swimmer
-      (WA State Sectionals, 8th in 100m Backstroke), rock climber, and native
-      speaker of both English and Japanese.
+      Outside the lab: VP of RPI's Nikkei Student Union, Engineering &amp; Chip
+      Ambassador for the School of Engineering, incoming Club Swim treasurer,
+      competitive swimmer (WA State Sectionals, 8th in 100m Backstroke), and
+      native speaker of both English and Japanese.
     </p>
     <div class="skills-grid">
       <div class="skill-tag"><span class="icon">&#9889;</span>C / C++</div>
       <div class="skill-tag"><span class="icon">&#128311;</span>VHDL / Vivado</div>
       <div class="skill-tag"><span class="icon">&#128202;</span>MATLAB / Python</div>
-      <div class="skill-tag"><span class="icon">&#129302;</span>MSP432 / Arduino</div>
-      <div class="skill-tag"><span class="icon">&#128302;</span>Semiconductor Physics</div>
-      <div class="skill-tag"><span class="icon">&#128225;</span>RF / Power Electronics</div>
+      <div class="skill-tag"><span class="icon">&#129302;</span>ESP32 &middot; MSPM0G3507 &middot; Arduino</div>
+      <div class="skill-tag"><span class="icon">&#128302;</span>Semiconductor Device Physics</div>
+      <div class="skill-tag"><span class="icon">&#128225;</span>Keysight ADS &middot; RF Design</div>
       <div class="skill-tag"><span class="icon">&#129518;</span>FPGA Design</div>
       <div class="skill-tag"><span class="icon">&#9881;</span>KiCad &middot; LTspice</div>
     </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="research-header reveal">
+    <p class="section-label">// 002 &mdash; Research</p>
+    <h2 class="section-title">RESEARCH</h2>
+  </div>
+  <div class="research-grid">
+
+    <div class="research-card reveal">
+      <div class="r-meta">Spring 2026 &mdash; Present &middot; Continuing Summer 2026</div>
+      <h3 class="r-title">Undergraduate Researcher &mdash; Zhao Group</h3>
+      <p class="r-sub">A Semiconductor Electronics Laboratory &middot; Advisor: Prof. Wenwen Zhao, RPI ECSE</p>
+      <ul>
+        <li>Constructing energy band diagrams for AlGaN/GaN heterojunctions to study carrier confinement and 2DEG formation.</li>
+        <li>Designing a single-pole single-throw RF switch (1&ndash;10 GHz) on GaN HEMT technology; simulating insertion loss and isolation across the band in Keysight ADS.</li>
+        <li>Connecting device-level band structure to switch on-resistance and RF performance.</li>
+      </ul>
+    </div>
+
+    <div class="research-card reveal">
+      <div class="r-meta">Selected Participant &middot; July &ndash; August 2026</div>
+      <h3 class="r-title">UPWARDS Summer Intensive</h3>
+      <p class="r-sub">Nagoya University, Japan &middot; Semiconductor Technologies</p>
+      <p class="r-body">
+        Two-week intensive in semiconductor technologies: cleanroom processing,
+        wide-bandgap device research, and semiconductor manufacturing facility
+        tours across the Chubu region &mdash; conducted in a bilingual
+        Japanese&ndash;English research environment.
+      </p>
+    </div>
+
   </div>
 </section>
 
@@ -468,7 +559,7 @@
 <section id="projects">
   <div class="projects-header reveal">
     <div>
-      <p class="section-label">// 002 &mdash; Work</p>
+      <p class="section-label">// 003 &mdash; Work</p>
       <h2 class="section-title">PROJECTS</h2>
     </div>
     <a href="https://github.com/ijun30225-wq" target="_blank" rel="noopener">
@@ -478,22 +569,38 @@
 
   <div class="projects-grid">
 
-    <a class="project-card reveal" href="https://github.com/ijun30225-wq" target="_blank" rel="noopener">
-      <div class="wip-badge">In Progress</div>
-      <div class="project-lang"><span class="dot dot-arduino"></span>C / Arduino &middot; Embedded Systems</div>
-      <h3 class="project-title">Wearable Swim Performance Tracker</h3>
+    <div class="project-card reveal" style="cursor: default; border-left: 2px solid var(--amber);">
+      <div class="project-lang" style="color: var(--amber);">Keysight ADS &middot; Zhao Group Research</div>
+      <h3 class="project-title">GaN HEMT SPST RF Switch (1&ndash;10 GHz)</h3>
       <p class="project-desc">
-        A wearable inertial sensing system for real-time swimming performance analysis.
-        Built I&sup2;C data acquisition pipelines between IMU and microcontroller,
-        with embedded firmware to classify stroke mechanics from accelerometer
-        and gyroscope streams.
+        Designing a single-pole single-throw RF switch on GaN HEMT technology,
+        simulating insertion loss and isolation across the 1&ndash;10 GHz band in
+        Keysight ADS. Ties AlGaN/GaN 2DEG band structure directly to switch
+        on-resistance and RF performance.
       </p>
       <div class="project-tags">
-        <span class="project-tag">IMU</span>
+        <span class="project-tag">GaN HEMT</span>
+        <span class="project-tag">Keysight ADS</span>
+        <span class="project-tag">2DEG</span>
+        <span class="project-tag">RF Design</span>
+      </div>
+    </div>
+
+    <a class="project-card reveal" href="https://github.com/ijun30225-wq/Swim-Tracker" target="_blank" rel="noopener">
+      <div class="wip-badge">In Progress</div>
+      <div class="project-lang"><span class="dot dot-arduino"></span>C++ / ESP32 &middot; Embedded Systems</div>
+      <h3 class="project-title">Wearable Swim Performance Tracker</h3>
+      <p class="project-desc">
+        An ESP32-based wearable that captures swim motion data from a 9-axis
+        ICM-20948 IMU over I&sup2;C, streaming accelerometer, gyroscope, and
+        magnetometer readings at 50 Hz to a Python live visualizer with CSV
+        logging. Sensor fusion and stroke analysis are the next milestones.
+      </p>
+      <div class="project-tags">
+        <span class="project-tag">ESP32</span>
+        <span class="project-tag">ICM-20948</span>
         <span class="project-tag">I&sup2;C</span>
-        <span class="project-tag">Arduino</span>
-        <span class="project-tag">Signal Processing</span>
-        <span class="project-tag">Firmware</span>
+        <span class="project-tag">Python</span>
       </div>
       <div class="project-link">
         View on GitHub
@@ -502,19 +609,20 @@
     </a>
 
     <a class="project-card reveal" href="https://github.com/ijun30225-wq/ENGR2350-Lab4-Remote-Control-Car" target="_blank" rel="noopener">
-      <div class="project-lang"><span class="dot dot-c"></span>C &middot; Embedded Controls</div>
-      <h3 class="project-title">RC Vehicle &mdash; MSP432</h3>
+      <div class="project-lang"><span class="dot dot-c"></span>C &middot; Embedded Controls &middot; MSPM0G3507</div>
+      <h3 class="project-title">Remote Control Car &mdash; Analog Input</h3>
       <p class="project-desc">
-        Closed-loop PID motor control for an RC vehicle on an MSP432 microcontroller.
-        Designed the analog control interface using potentiometers, ADC, and PWM.
-        Validated performance through iterative hardware debugging to achieve
-        stable control under variable load.
+        Dual-potentiometer speed and steering control for the TI-RSLK via ADC,
+        with closed-loop integral speed control (K<sub>i</sub> = 0.001) on
+        6-sample averaged encoder feedback. Differential steering with a
+        &plusmn;15&deg; dead zone, configurable minimum turn radius, and
+        spin-in-place.
       </p>
       <div class="project-tags">
-        <span class="project-tag">PID Control</span>
-        <span class="project-tag">MSP432</span>
+        <span class="project-tag">Integral Control</span>
+        <span class="project-tag">MSPM0G3507</span>
         <span class="project-tag">ADC / PWM</span>
-        <span class="project-tag">Closed-Loop</span>
+        <span class="project-tag">Encoders</span>
       </div>
       <div class="project-link">
         View on GitHub
@@ -543,16 +651,21 @@
     </a>
 
     <a class="project-card reveal" href="https://github.com/ijun30225-wq/ENGR-2350-Lab-5---Autonomous-Navigation-Robot" target="_blank" rel="noopener">
-      <div class="project-lang"><span class="dot dot-c"></span>C &middot; Autonomous Systems</div>
-      <h3 class="project-title">Autonomous Navigation Robot</h3>
+      <div class="project-lang"><span class="dot dot-c"></span>C &middot; Embedded Controls &middot; MSPM0G3507</div>
+      <h3 class="project-title">Gesture-Controlled &amp; Autonomous RC Vehicle</h3>
       <p class="project-desc">
-        Autonomous navigation system for the TI-RSLK robot using ultrasonic ranging
-        for obstacle detection and encoder-based turning control &mdash; no human input required.
+        Heading-based PD control (K<sub>p</sub> = 0.03, K<sub>d</sub> = 0.001)
+        on the TI-RSLK, steering to match a hand-held CMPS12 compass with
+        encoder-based heading tracking (0.611 mm/tick) and angle wrapping across
+        the 359&deg;/0&deg; discontinuity. Autonomous mode uses SRF08 ultrasonic
+        ranging with an alternating turn strategy that widens by 5&deg; per
+        direction change to escape corners.
       </p>
       <div class="project-tags">
-        <span class="project-tag">TI-RSLK</span>
-        <span class="project-tag">Ultrasonic</span>
-        <span class="project-tag">Encoder</span>
+        <span class="project-tag">PD Control</span>
+        <span class="project-tag">CMPS12</span>
+        <span class="project-tag">SRF08 Ultrasonic</span>
+        <span class="project-tag">I&sup2;C</span>
         <span class="project-tag">Autonomous</span>
       </div>
       <div class="project-link">
@@ -561,19 +674,38 @@
       </div>
     </a>
 
-    <div class="project-card reveal" style="cursor: default; border-left: 2px solid var(--amber);">
-      <div class="project-lang" style="color: var(--amber);">Independent Study</div>
-      <h3 class="project-title">Semiconductor Device Physics</h3>
+    <div class="project-card reveal" style="cursor: default;">
+      <div class="project-lang"><span class="dot dot-arduino"></span>ESP32 &middot; Team Project (ENGR 2050)</div>
+      <h3 class="project-title">Waste-Heat Greenhouse &mdash; Sensor Array</h3>
       <p class="project-desc">
-        Self-directed deep dive into MOSFET operation, carrier transport, and
-        heterostructure devices. Currently analyzing AlScN-based power RF devices,
-        2DEG formation, and strain engineering for high-frequency scaling.
+        Sensor and control electronics for a data center waste-heat-to-greenhouse
+        prototype on a 7-person interdisciplinary team: three DS18B20 probes on a
+        shared OneWire bus, ESP32 polling at 1 Hz, validated within &plusmn;1&deg;C.
+        Supported PWM fan control (2 fans at 25 kHz) driven from a Raspberry Pi
+        web backend. The MS5 demo held a 3.86&deg;F water-side &Delta;T against a
+        3.5&deg;F target.
       </p>
       <div class="project-tags">
-        <span class="project-tag">MOSFETs</span>
-        <span class="project-tag">AlScN / WBG</span>
-        <span class="project-tag">2DEG</span>
-        <span class="project-tag">RF Devices</span>
+        <span class="project-tag">DS18B20</span>
+        <span class="project-tag">OneWire</span>
+        <span class="project-tag">PWM</span>
+        <span class="project-tag">Raspberry Pi</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="cursor: default;">
+      <div class="project-lang"><span class="dot dot-matlab"></span>LTspice &middot; Device Physics</div>
+      <h3 class="project-title">Silicon MOSFET IV Characterization</h3>
+      <p class="project-desc">
+        Simulated I<sub>D</sub>&ndash;V<sub>DS</sub> family curves across multiple
+        gate-bias steps, identifying triode and saturation regions and extracting
+        on-resistance from the triode-region slope &mdash; groundwork for the GaN
+        HEMT switch design in the Zhao Group.
+      </p>
+      <div class="project-tags">
+        <span class="project-tag">LTspice</span>
+        <span class="project-tag">MOSFET</span>
+        <span class="project-tag">R<sub>on</sub> Extraction</span>
       </div>
     </div>
 
@@ -591,7 +723,7 @@
 <!-- CONTACT -->
 <section id="contact">
   <div class="contact-left reveal">
-    <p class="section-label">// 003 &mdash; Connect</p>
+    <p class="section-label">// 004 &mdash; Connect</p>
     <h2 class="big-text">LET'S<br>TALK<span>.</span></h2>
     <p style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); margin-top: 2rem; line-height: 1.8; letter-spacing: 0.05em;">
       Open to project collaborations,<br>
@@ -633,7 +765,7 @@
       </a>
 
     </div>
-    <a class="resume-btn" href="Jun_Iguchi_Resume_March_2026.pdf" target="_blank">
+    <a class="resume-btn" href="Jun_Iguchi_Resume_June_2026.pdf" target="_blank">
       <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
       Download Resume / CV
     </a>
