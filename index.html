@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jun Iguchi — Electrical Engineer</title>
+  <meta name="description" content="Jun Iguchi is an RPI electrical engineering student working across GaN devices, RF and power electronics, and embedded systems." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -17,7 +18,7 @@
       --cyan:      #00d4ff;
       --amber:     #ffaa00;
       --text:      #d8dce8;
-      --muted:     #5a607a;
+      --muted:     #858ba3;
       --border:    #1e2340;
       --font-display: 'Bebas Neue', sans-serif;
       --font-mono:    'IBM Plex Mono', monospace;
@@ -34,6 +35,17 @@
       line-height: 1.7;
       overflow-x: hidden;
     }
+    a:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 4px;
+    }
+    .skip-link {
+      position: fixed; top: 0.75rem; left: 0.75rem; z-index: 200;
+      padding: 0.65rem 0.9rem; background: var(--amber); color: var(--bg);
+      font-family: var(--font-mono); font-size: 0.72rem; text-decoration: none;
+      transform: translateY(-160%); transition: transform 0.2s ease;
+    }
+    .skip-link:focus { transform: translateY(0); }
 
     /* CIRCUIT GRID */
     .circuit-bg {
@@ -352,8 +364,8 @@
     #contact {
       padding: 8rem 4rem; background: var(--bg2);
       border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 6rem; align-items: start;
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+      gap: clamp(3rem, 7vw, 8rem); align-items: start;
     }
     .contact-left .big-text {
       font-family: var(--font-display);
@@ -361,7 +373,48 @@
       line-height: 1; letter-spacing: 0.03em; margin-top: 1rem;
     }
     .contact-left .big-text span { color: var(--amber); }
+    .contact-intro {
+      max-width: 560px; margin-top: 1.75rem;
+      color: var(--text); font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+      line-height: 1.55;
+    }
+    .contact-intro strong { color: #fff; font-weight: 500; }
+    .availability-panel {
+      position: relative; margin-top: 3rem; padding: 1.4rem 1.5rem;
+      border: 1px solid var(--border); background: var(--bg);
+      overflow: hidden;
+    }
+    .availability-panel::after {
+      content: ''; position: absolute; top: 0; right: 0;
+      width: 42%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan));
+    }
+    .availability-head {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-family: var(--font-mono); font-size: 0.64rem;
+      letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase;
+    }
+    .availability-title {
+      margin-top: 0.8rem; font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.4vw, 3.1rem); line-height: 1;
+      letter-spacing: 0.04em; color: #fff;
+    }
+    .availability-title span { color: var(--cyan); }
+    .fit-list {
+      display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.1rem;
+      list-style: none;
+    }
+    .fit-list li {
+      padding: 0.3rem 0.65rem; border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.62rem;
+      letter-spacing: 0.09em; color: var(--muted); text-transform: uppercase;
+    }
     .contact-right { padding-top: 0.5rem; }
+    .contact-right-title {
+      margin-bottom: 1.25rem; font-family: var(--font-mono);
+      font-size: 0.68rem; letter-spacing: 0.16em;
+      color: var(--muted); text-transform: uppercase;
+    }
     .contact-links {
       display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 3rem;
     }
@@ -370,9 +423,12 @@
       text-decoration: none;
       padding: 1.1rem 1.5rem;
       border: 1px solid var(--border); background: var(--bg3);
-      transition: border-color 0.2s, background 0.2s;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
     }
-    .contact-link:hover { border-color: var(--cyan); background: rgba(0,212,255,0.04); }
+    .contact-link:hover {
+      border-color: var(--cyan); background: rgba(0,212,255,0.04);
+      transform: translateX(4px);
+    }
     .contact-link .cl-icon {
       width: 36px; height: 36px;
       border: 1px solid var(--border); border-radius: 4px;
@@ -399,6 +455,10 @@
       width: 100%; justify-content: center;
     }
     .resume-btn:hover { background: var(--amber); color: var(--bg); }
+    .response-note {
+      margin-top: 1rem; font-family: var(--font-mono); font-size: 0.63rem;
+      line-height: 1.6; letter-spacing: 0.07em; color: var(--muted);
+    }
 
     /* FOOTER */
     footer {
@@ -439,11 +499,31 @@
       #contact { padding: 5rem 1.5rem; grid-template-columns: 1fr; gap: 3rem; }
       footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
     }
+    @media (max-width: 560px) {
+      .nav-logo { display: none; }
+      .nav-links { width: 100%; justify-content: space-between; gap: 0.75rem; }
+      .nav-links a { font-size: 0.62rem; }
+      .hero-sub { align-items: flex-start; gap: 1rem; }
+      .hero-line { width: 32px; margin-top: 0.7rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .contact-link { padding: 1rem; }
+      .cl-value { overflow-wrap: anywhere; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body>
 
 <div class="circuit-bg"></div>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
 <!-- NAV -->
 <nav>
@@ -457,6 +537,7 @@
 </nav>
 
 <!-- HERO -->
+<main id="main-content">
 <section id="hero">
   <div class="hero-orb"></div>
   <p class="hero-eyebrow">// Electrical &amp; Computer Systems Engineering &middot; RPI</p>
@@ -464,10 +545,9 @@
   <div class="hero-sub">
     <div class="hero-line"></div>
     <p>
-      <strong>ECSE student at RPI</strong> &mdash; undergraduate researcher
-      working on GaN HEMT RF switch design and AlGaN/GaN band structure,
-      with a foundation in embedded systems and FPGA design.
-      Bilingual in English and Japanese.
+      <strong>ECSE student at RPI</strong> building across wide-bandgap devices,
+      RF and power electronics, and embedded control. Hands-on experience spans
+      GaN characterization, device modeling, and microcontroller systems.
     </p>
   </div>
   <div class="status-bar">
@@ -475,8 +555,9 @@
     <div class="status-item">GPA <span class="val">3.49</span></div>
     <div class="status-item">TRACK <span class="val">Accelerated 3-Year</span></div>
     <div class="status-item">GRAD <span class="val">May 2028</span></div>
-    <div class="status-item">NOW <span class="val">UPWARDS @ Nagoya University &middot; Summer 2026</span></div>
-    <div class="status-item">TOOLS <span class="val">C/C++ &middot; VHDL &middot; Keysight ADS &middot; Python</span></div>
+    <div class="status-item">RESEARCH <span class="val">GaN HEMT RF switch &middot; Z-Wave Research Group</span></div>
+    <div class="status-item">SEEKING <span class="val">Summer 2027 semiconductor internships</span></div>
+    <div class="status-item">TOOLS <span class="val">C/C++ &middot; Python &middot; LTspice &middot; Keysight B1500</span></div>
   </div>
   <div class="hero-scroll">Scroll</div>
 </section>
@@ -489,24 +570,23 @@
   </div>
   <div class="about-body reveal">
     <p>
-      I'm Jun Iguchi &mdash; an Electrical, Computer, and Systems Engineering student
-      at RPI on an accelerated 3-year track. I work at the boundary of hardware and
-      device physics: from tuning PD control loops on microcontrollers to simulating
-      GaN RF switches in Keysight ADS.
+      I'm Jun Iguchi, an Electrical, Computer, and Systems Engineering student at
+      RPI on an accelerated three-year track. I work from the device level up:
+      characterizing GaN hardware, extracting compact-model parameters, and building
+      embedded control systems that turn sensor data into physical behavior.
     </p>
     <p>
       Since Spring 2026 I've been an undergraduate researcher in Prof. Wenwen Zhao's
       semiconductor electronics lab, constructing energy band diagrams for AlGaN/GaN
       heterojunctions and designing a 1&ndash;10 GHz SPST RF switch on GaN HEMT
-      technology. This summer I'm one of the selected participants in the UPWARDS
-      intensive at Nagoya University &mdash; cleanroom processing, wide-bandgap device
-      research, and semiconductor fab tours across the Chubu region.
+      technology. At the 2026 UPWARDS intensive at Nagoya University, I fabricated
+      and measured Si devices, characterized AlGaN/GaN HEMTs and diodes, and used
+      measured data to separate geometry artifacts from device behavior.
     </p>
     <p>
       Outside the lab: VP of RPI's Nikkei Student Union, Engineering &amp; Chip
-      Ambassador for the School of Engineering, incoming Club Swim treasurer,
-      competitive swimmer (WA State Sectionals, 8th in 100m Backstroke), and
-      native speaker of both English and Japanese.
+      Ambassador for the School of Engineering, Treasurer, RPI Club Swim,
+      competitive swimmer, and native speaker of English and Japanese.
     </p>
     <div class="skills-grid">
       <div class="skill-tag"><span class="icon">&#9889;</span>C / C++</div>
@@ -514,9 +594,9 @@
       <div class="skill-tag"><span class="icon">&#128202;</span>MATLAB / Python</div>
       <div class="skill-tag"><span class="icon">&#129302;</span>ESP32 &middot; MSPM0G3507 &middot; Arduino</div>
       <div class="skill-tag"><span class="icon">&#128302;</span>Semiconductor Device Physics</div>
-      <div class="skill-tag"><span class="icon">&#128225;</span>Keysight ADS &middot; RF Design</div>
+      <div class="skill-tag"><span class="icon">&#128225;</span>Keysight B1500 &middot; On-wafer Probing</div>
       <div class="skill-tag"><span class="icon">&#129518;</span>FPGA Design</div>
-      <div class="skill-tag"><span class="icon">&#9881;</span>KiCad &middot; LTspice</div>
+      <div class="skill-tag"><span class="icon">&#9881;</span>LTspice &middot; PyLTSpice</div>
     </div>
   </div>
 </section>
@@ -530,26 +610,25 @@
   <div class="research-grid">
 
     <div class="research-card reveal">
-      <div class="r-meta">Spring 2026 &mdash; Present &middot; Continuing Summer 2026</div>
-      <h3 class="r-title">Undergraduate Researcher &mdash; Zhao Group</h3>
-      <p class="r-sub">A Semiconductor Electronics Laboratory &middot; Advisor: Prof. Wenwen Zhao, RPI ECSE</p>
+      <div class="r-meta">Spring 2026 &mdash; Present</div>
+      <h3 class="r-title">Undergraduate Researcher &mdash; Z-Wave Research Group</h3>
+      <p class="r-sub">RPI Department of ECSE &middot; Advisor: Prof. Wenwen Zhao</p>
       <ul>
         <li>Constructing energy band diagrams for AlGaN/GaN heterojunctions to study carrier confinement and 2DEG formation.</li>
-        <li>Designing a single-pole single-throw RF switch (1&ndash;10 GHz) on GaN HEMT technology; simulating insertion loss and isolation across the band in Keysight ADS.</li>
-        <li>Connecting device-level band structure to switch on-resistance and RF performance.</li>
+        <li>Characterized an EPC2034 GaN HEMT in LTspice, extracting 7.2 m&Omega; on-resistance, threshold voltage, and off-state capacitance.</li>
+        <li>Built a Python extraction workflow with PyLTSpice, NumPy, and Matplotlib; measured an R<sub>on</sub>&middot;C<sub>off</sub> figure of merit of 13.2 ps.</li>
       </ul>
     </div>
 
     <div class="research-card reveal">
-      <div class="r-meta">Selected Participant &middot; July &ndash; August 2026</div>
+      <div class="r-meta">Completed &middot; July &ndash; August 2026</div>
       <h3 class="r-title">UPWARDS Summer Intensive</h3>
       <p class="r-sub">Nagoya University, Japan &middot; Semiconductor Technologies</p>
-      <p class="r-body">
-        Two-week intensive in semiconductor technologies: cleanroom processing,
-        wide-bandgap device research, and semiconductor manufacturing facility
-        tours across the Chubu region &mdash; conducted in a bilingual
-        Japanese&ndash;English research environment.
-      </p>
+      <ul>
+        <li>Fabricated Si MOS capacitors, PN diodes, and Schottky diodes through photoresist spin and mask-aligner lithography.</li>
+        <li>Characterized AlGaN/GaN HEMTs and GaN diodes with on-wafer probing and a Keysight B1500.</li>
+        <li>Extracted a 0.95 eV Schottky barrier height and 10<sup>17</sup>&ndash;10<sup>18</sup> cm<sup>&minus;3</sup> drift-region doping.</li>
+      </ul>
     </div>
 
   </div>
@@ -570,19 +649,18 @@
   <div class="projects-grid">
 
     <div class="project-card reveal" style="cursor: default; border-left: 2px solid var(--amber);">
-      <div class="project-lang" style="color: var(--amber);">Keysight ADS &middot; Zhao Group Research</div>
+      <div class="project-lang" style="color: var(--amber);">LTspice &middot; Python &middot; Z-Wave Research Group</div>
       <h3 class="project-title">GaN HEMT SPST RF Switch (1&ndash;10 GHz)</h3>
       <p class="project-desc">
-        Designing a single-pole single-throw RF switch on GaN HEMT technology,
-        simulating insertion loss and isolation across the 1&ndash;10 GHz band in
-        Keysight ADS. Ties AlGaN/GaN 2DEG band structure directly to switch
-        on-resistance and RF performance.
+        Building the device-characterization foundation for a 1&ndash;10 GHz SPST
+        GaN HEMT switch. Extracted R<sub>on</sub>, V<sub>th</sub>, C<sub>off</sub>,
+        and a 13.2 ps R<sub>on</sub>&middot;C<sub>off</sub> figure of merit from an EPC2034 model.
       </p>
       <div class="project-tags">
         <span class="project-tag">GaN HEMT</span>
-        <span class="project-tag">Keysight ADS</span>
-        <span class="project-tag">2DEG</span>
-        <span class="project-tag">RF Design</span>
+        <span class="project-tag">PyLTSpice</span>
+        <span class="project-tag">Parameter Extraction</span>
+        <span class="project-tag">RF / Power</span>
       </div>
     </div>
 
@@ -601,6 +679,26 @@
         <span class="project-tag">ICM-20948</span>
         <span class="project-tag">I&sup2;C</span>
         <span class="project-tag">Python</span>
+      </div>
+      <div class="project-link">
+        View on GitHub
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      </div>
+    </a>
+
+    <a class="project-card reveal" href="https://github.com/ijun30225-wq/email-triage" target="_blank" rel="noopener">
+      <div class="project-lang"><span class="dot dot-matlab"></span>Python &middot; Gmail API &middot; Applied AI</div>
+      <h3 class="project-title">AI Email Triage Agent</h3>
+      <p class="project-desc">
+        A multi-account Gmail agent that classifies messages, applies labels and
+        stars, and prepares reply drafts. It runs twice a day across four accounts,
+        with hourly scans for high-priority alerts.
+      </p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">OAuth</span>
+        <span class="project-tag">LLM Classification</span>
+        <span class="project-tag">launchd</span>
       </div>
       <div class="project-link">
         View on GitHub
@@ -700,7 +798,7 @@
         Simulated I<sub>D</sub>&ndash;V<sub>DS</sub> family curves across multiple
         gate-bias steps, identifying triode and saturation regions and extracting
         on-resistance from the triode-region slope &mdash; groundwork for the GaN
-        HEMT switch design in the Zhao Group.
+        HEMT switch design in the Z-Wave Research Group.
       </p>
       <div class="project-tags">
         <span class="project-tag">LTspice</span>
@@ -724,14 +822,25 @@
 <section id="contact">
   <div class="contact-left reveal">
     <p class="section-label">// 004 &mdash; Connect</p>
-    <h2 class="big-text">LET'S<br>TALK<span>.</span></h2>
-    <p style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); margin-top: 2rem; line-height: 1.8; letter-spacing: 0.05em;">
-      Open to project collaborations,<br>
-      internship conversations,<br>
-      or just talking about electronics.
+    <h2 class="big-text">BUILD THE<br>NEXT THING<span>.</span></h2>
+    <p class="contact-intro">
+      I'm looking for a <strong>Summer 2027 internship</strong> where I can work
+      close to the hardware, from semiconductor devices and RF measurements to
+      embedded systems and test automation.
     </p>
+    <div class="availability-panel">
+      <div class="availability-head"><span class="status-dot"></span>Available for Summer 2027</div>
+      <div class="availability-title">SEMICONDUCTOR <span>/</span> RF <span>/</span> EMBEDDED</div>
+      <ul class="fit-list" aria-label="Areas of interest">
+        <li>Device characterization</li>
+        <li>RF / power electronics</li>
+        <li>Process engineering</li>
+        <li>Embedded controls</li>
+      </ul>
+    </div>
   </div>
   <div class="contact-right reveal">
+    <p class="contact-right-title">Choose a channel</p>
     <div class="contact-links">
 
       <a class="contact-link" href="mailto:ijun30225@gmail.com">
@@ -765,12 +874,14 @@
       </a>
 
     </div>
-    <a class="resume-btn" href="Jun_Iguchi_Resume_June_2026.pdf" target="_blank">
+    <a class="resume-btn" href="Jun_Iguchi_Resume_Portfolio_Sep26.pdf" target="_blank" rel="noopener">
       <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
-      Download Resume / CV
+      Open Current Resume
     </a>
+    <p class="response-note">Based in Troy, New York &middot; Native English and Japanese</p>
   </div>
 </section>
+</main>
 
 <footer>
   <p>&copy; 2026 Jun Iguchi &mdash; Hosted via <a href="https://pages.github.com" target="_blank">GitHub Pages</a></p>
